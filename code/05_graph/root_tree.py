@@ -26,6 +26,8 @@ def root_tree(g, root=1):
 
 
 ## SUBTREE SIZE 
+## 1-based indexing; size[0] is unused.
+
 def subtree_sizes(children, order):
     size = [1] * len(children)
 
@@ -37,6 +39,8 @@ def subtree_sizes(children, order):
 
 
 ## SUBTREE SUMS 
+# Value must be 1-based, with value[0] = 0.
+
 def subtree_sums(value, children, order):
     subsum = value[:]
 
