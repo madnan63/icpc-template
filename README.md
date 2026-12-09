@@ -12,7 +12,8 @@ This repository contains only the algorithms and formulas currently used in my I
 - `code/06_data_structures` — Fenwick and segment tree
 - `notes` — formulas and short reference material
 
-  ## Third-party code
+
+## Third-party code
 
 - `code/05_graph/binary_lifting_on_tree.py`
   - Source: PyRival
