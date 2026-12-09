@@ -1,6 +1,10 @@
 # TREE ROOTING - O(N) time and memory, 1-based undirected tree.
 # Returns parent, depth, children, and BFS order.
 
+# SUBTREE SIZE AND SUM - O(N), 1-based tree.
+# Uses children and BFS order from root_tree().
+
+
 def root_tree(g, root=1):
     n = len(g)
     parent = [0] * n
@@ -19,3 +23,25 @@ def root_tree(g, root=1):
                 order.append(v)
 
     return parent, depth, children, order
+
+
+## SUBTREE SIZE 
+def subtree_sizes(children, order):
+    size = [1] * len(children)
+
+    for u in reversed(order):
+        for v in children[u]:
+            size[u] += size[v]
+
+    return size
+
+
+## SUBTREE SUMS 
+def subtree_sums(value, children, order):
+    subsum = value[:]
+
+    for u in reversed(order):
+        for v in children[u]:
+            subsum[u] += subsum[v]
+
+    return subsum
