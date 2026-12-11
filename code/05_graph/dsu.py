@@ -1,3 +1,11 @@
+## Overall TC for each ops: O(n)
+
+## initialize n nodes where each node is a componant
+## Node:    1  2  3  4  5
+## Parent:  1  2  3  4  5
+## Size:    1  1  1  1  1
+
+
 parent = []
 size = []
 
@@ -28,7 +36,7 @@ def union(u, v):
     v = find(v)
 
     if u == v:
-        return False
+        return False #cycle detected
 
     if size[u] < size[v]:
         u, v = v, u
@@ -37,3 +45,12 @@ def union(u, v):
     size[u] += size[v]
 
     return True
+
+def connected(u,v):
+    return find(u)==find(v)
+
+def component_size(u):
+    return size[find(u)]
+
+def count_components(n):
+    return sum(parent[i]==i for i in range(1,n+1))
