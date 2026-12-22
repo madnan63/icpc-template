@@ -42,6 +42,8 @@
 # N = Fenwick Tree capacity
 # n = array length
 
+
+#Fenwick Tree and Coordinate compression code are integrated with same template
 from fenwick_tree import N, build, query, update
 from coordinate_compression import coordinate_compression
 
