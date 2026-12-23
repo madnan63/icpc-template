@@ -1,5 +1,6 @@
 # TREE DIAMETER - O(N) time and memory, 1-based unweighted tree.
 # Returns diameter length (edges) and one diameter path.
+# The trick is to use 2-BFS
 
 def tree_diameter(g):
     def bfs(start):
