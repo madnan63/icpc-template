@@ -6,6 +6,15 @@
 
 #Supports Multi-Source-BFS, pass a list of sources as the start parameter
 
+#order: bfs order
+#dist: shortest path from the nearest source
+#parent: used in bfs_path
+
+#owner: used in MSBFS. Gives the nearest source. 
+#when multiple sources are equally close to a node, owner[v] returns whichever source reaches it first.
+#basically depends on order
+
+
 from collections import deque
 
 
@@ -55,10 +64,11 @@ def bfs_path(dist, parent, target):
     return path[::-1]
 
 # Example (undirected):
+# initialize graph like this: graph=[[] for i in range(n+1)]
 # graph = [[], [2, 3], [1, 4], [1], [2], []]
-# dist, parent = bfs(5, graph, 1)
+# dist, parent, owner, order= bfs(5, graph, 1)
 # print(dist[4])                 # 2
-# print(bfs_path(parent, 1, 4))  # [1, 2, 4]
+# print(bfs_path(dist, parent, 4))  # [1, 2, 4]
 # print(dist[5])                 # -1
 #
 # Note: For non-negative weighted edges, use Dijkstra instead.
