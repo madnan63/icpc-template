@@ -1,3 +1,5 @@
+from collections import defaultdict
+
 ## initialize n nodes where each node is a componant
 ## Node:    1  2  3  4  5
 ## Parent:  1  2  3  4  5
@@ -58,7 +60,6 @@ def count_components(n):
     return sum(parent[i]==i for i in range(1,n+1))
     
 # TC: O(N)
-#from collections import defaultdict 
 def get_components(n):
     components = defaultdict(list)
 
