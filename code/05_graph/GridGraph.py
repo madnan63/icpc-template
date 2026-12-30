@@ -186,3 +186,44 @@ for v in graph[u]:
 
 # After
 for v in neighbors(u):
+
+
+# --------------------------------------------------
+# COORDINATE CONVERSION
+# --------------------------------------------------
+#
+# n = number of rows
+# m = number of columns
+# u = node ID (always 1-based)
+# r = row, c = column
+#
+# 0-BASED COORDINATES
+# Range: (0, 0) to (n-1, m-1)
+#
+# Coordinate -> Node ID
+# u = r*m + c + 1
+#
+# Node ID -> Coordinate
+# r, c = divmod(u-1, m)
+#
+# --------------------------------------------------
+#
+# 1-BASED COORDINATES
+# Range: (1, 1) to (n, m)
+#
+# Coordinate -> Node ID
+# u = (r-1)*m + c
+#
+# Node ID -> Coordinate
+# r = (u-1)//m + 1
+# c = (u-1)%m + 1
+#
+# Alternatively:
+# r, c = divmod(u-1, m)
+# r += 1
+# c += 1
+#
+# IMPORTANT:
+# Both formulas produce node IDs from 1 to n*m.
+# Keep neighbors() internally 0-based regardless
+# of the input/output coordinate convention.
