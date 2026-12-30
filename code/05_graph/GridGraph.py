@@ -157,3 +157,32 @@ def grid_graph(grid, blocked="#", dirs=DIRS):
 # graph = grid_graph(grid, blocked=[])
 # dist, parent = dijkstra(4, graph, 1)
 # print(dist[4])                    # 5 via 1 -> 3 -> 4
+
+
+
+#For a graph of size more than 3x10**5, use this
+
+DIRS = [(0, 1), (0, -1), (1, 0), (-1, 0)]
+
+def neighbors(u):
+    r, c = divmod(u-1, m)
+
+    for dr, dc in DIRS:
+        nr, nc = r+dr, c+dc
+
+        if not (0 <= nr < n and 0 <= nc < m):
+            continue
+
+        if grid[nr][nc] == '#':
+            continue
+
+        yield nr*m + nc + 1
+
+
+#In BFS code change this >>>>
+
+# Before
+for v in graph[u]:
+
+# After
+for v in neighbors(u):
