@@ -4,25 +4,45 @@
 # Unreachable vertices have parent = depth = -1.
 # Mark visited ON POP; reversed neighbors give recursive-style order.
 
+# State is used for Backtracking
+# Preorder (state= 0 )
+# Postorder (state = 1)
+
 def dfs(n, graph, start=1):
     seen = [False] * (n + 1)
     parent = [-1] * (n + 1)
     depth = [-1] * (n + 1)
     order = []
-    stack = [(start, -1, 0)]  # node, parent, depth
+    stack = [(start, -1, 0, 0)]  # node, parent, depth, state
 
     while stack:
-        u, p, d = stack.pop()
+        u, p, d, state = stack.pop()
+
+        if state==1:
+            #Backtrack here
+            #What you want to undo when you leave that node.
+            #freq[a[u]] -= 1
+            continue
+            
         if seen[u]:
             continue
+            
         seen[u] = True
         parent[u] = p
         depth[u] = d
         order.append(u)
 
+        #Entering here
+        #What you want to do when you visit a node.
+        #freq[a[u]] += 1
+        
+        
+        stack.append((u, p, d, 1))
+
+        
         for v in reversed(graph[u]):
             if not seen[v]:
-                stack.append((v, u, d + 1))
+                stack.append((v, u, d + 1, 0))
 
     return order, parent, depth
 
